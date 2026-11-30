@@ -4,6 +4,22 @@ Notable changes to tlex. The format follows [Keep a Changelog](https://keepachan
 
 Releases before v1.2.0 were tags without notes, and are not back-filled here.
 
+## [v1.2.2] - 2026-11-30
+
+This release publishes the v1.2.1 changes to npm. v1.2.1 was tagged, but its publish job failed, so npm never got it. Install 1.2.2 to get those changes.
+
+### Fixed
+
+- `pnpm run check:package` now reads both shapes of `npm pack --json`. npm 10 and 11 print an array, and npm 12 prints an object keyed by package name. The publish workflow installs `npm@latest`, which is now npm 12, so the check threw and stopped the v1.2.1 publish.
+- The docs site footer shows 1.2.2. It had shown 1.2.0 since v1.2.1.
+
+### From v1.2.1
+
+- The tarball no longer ships compiled test code, and the `.d.ts` files keep their JSDoc again (issue 10, issue 11, PR 12).
+- A `v*` tag publishes to npm through trusted publishing, using the npm-publish workflow in panyam/ci-actions v0.1.4 (PR 13, PR 15).
+
+Full notes: [docs/releases/v1.2.2.md](docs/releases/v1.2.2.md)
+
 ## [v1.2.1] - 2026-11-29
 
 This release fixes the published package and leaves the library API alone. v1.2.0 shipped compiled test code, and its type declarations had no doc comments. The release also moves the docs site onto newer Go dependencies and adds a CI workflow that publishes to npm.
