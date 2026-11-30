@@ -1,9 +1,11 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
-const packed = JSON.parse(
+// npm 10 and 11 print an array of packs; npm 12 prints an object keyed by package name.
+const out = JSON.parse(
   execFileSync("npm", ["pack", "--dry-run", "--json"], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }),
-)[0];
+);
+const packed = Array.isArray(out) ? out[0] : Object.values(out)[0];
 const paths = packed.files.map((f) => f.path);
 const failures = [];
 
