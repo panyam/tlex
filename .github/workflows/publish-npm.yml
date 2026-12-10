@@ -1,3 +1,4 @@
+# local-ci: github-only. Publishes to npm on release tags, with npm trusted publishing through GitHub OIDC.
 name: Publish npm
 
 # Publishes tlex when a release tag (v*) is pushed, through panyam/ci-actions' shared

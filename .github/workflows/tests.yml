@@ -8,6 +8,7 @@ on:
 
 jobs:
   test:
+    if: vars.CI_MODE != 'local' || github.event.pull_request.head.repo.fork
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -28,17 +29,4 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: pnpm
 
-      - name: Install
-        run: pnpm install --frozen-lockfile
-
-      - name: Lint
-        run: pnpm run lint
-
-      - name: Build
-        run: pnpm run build
-
-      - name: Package check
-        run: pnpm run check:package
-
-      - name: Test
-        run: pnpm test
+      - run: make ci-test
