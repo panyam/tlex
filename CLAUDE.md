@@ -21,7 +21,7 @@ pnpm run docs             # typedoc into sites/dist/docs
 pnpm run check:package    # asserts the tarball has no test code and keeps its JSDoc
 ```
 
-CI is `.github/workflows/tests.yml`: lint, build, package check and test on node 20 and 22, with `pnpm install --frozen-lockfile`. The older `static.yml` deploys the Pages site.
+CI lives in `scripts/ci.sh`, run by `make ci` (one group, `make ci-test`): install with `--frozen-lockfile`, lint, build, package check and test. `.github/workflows/tests.yml` only sets up Node and pnpm and runs `make ci-test`, on node 20 and 22. `scripts/local-ci check-workflows` fails if a workflow runs anything else. `make hooks` installs local-ci's pre-push hook. `static.yml` deploys the Pages site, and `publish-npm.yml` publishes on tags. Both are GitHub-only.
 
 ## Gotchas
 

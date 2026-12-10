@@ -1,3 +1,4 @@
+# local-ci: github-only. Deploys the Pages site, which needs GitHub Pages and its OIDC token.
 # Simple workflow for deploying static content to GitHub Pages
 name: Deploy static content to Pages
 
