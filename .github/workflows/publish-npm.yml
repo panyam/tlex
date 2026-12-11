@@ -1,7 +1,7 @@
-# local-ci: github-only. Publishes to npm on release tags, with npm trusted publishing through GitHub OIDC.
+# local-ci: github-only. Publishes to npm on published releases, with npm trusted publishing through GitHub OIDC.
 name: Publish npm
 
-# Publishes tlex when a release tag (v*) is pushed, through panyam/ci-actions' shared
+# Publishes tlex when its GitHub release is published (dagbump publish), through panyam/ci-actions' shared
 # workflow, which uses npm trusted publishing (no token). The tag must match
 # package.json's version. Run it by hand (workflow_dispatch, ref = an existing
 # tag) to publish an older tag that has this file.
@@ -10,8 +10,8 @@ name: Publish npm
 #   npx npm@latest trust github tlex --repo panyam/tlex --file publish-npm.yml --allow-publish
 
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
